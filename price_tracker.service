@@ -1,0 +1,16 @@
+[Unit]
+Description=Kamber Price Tracker Telegram Bot
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/projects/price_tracker_bot
+ExecStart=/usr/bin/python3 /root/projects/price_tracker_bot/price_tracker.py
+Restart=on-failure
+RestartSec=10
+StandardOutput=append:/root/projects/price_tracker_bot/bot.log
+StandardError=append:/root/projects/price_tracker_bot/bot.log
+
+[Install]
+WantedBy=multi-user.target
